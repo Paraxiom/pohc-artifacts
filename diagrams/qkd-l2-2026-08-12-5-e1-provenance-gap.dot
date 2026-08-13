@@ -1,0 +1,105 @@
+// PoHC E1 — what qkd_client proves (real ETSI-014 integration) vs the provenance gap.
+// Green = solid/real. Amber = the gap (why "not convincing yet"). Blue = what closes it.
+digraph e1_provenance {
+  bgcolor="#0f1226";
+  rankdir=TB;
+  splines=spline;
+  nodesep=0.5; ranksep=0.7;
+  graph [fontname="Helvetica", fontsize=19, labelloc="t", fontcolor="#f1f5f9",
+         label=<<b>E1 &#8212; real QKD keys: what <font color="#67e8f9">qkd_client</font> proves, and the provenance gap</b><br/><font color="#94a3b8" point-size="12">the integration is real; &#8220;genuinely quantum&#8221; is not yet evidenced &#8212; integration &#8800; security</font>>];
+  node [fontname="Helvetica", fontcolor="#e5e7eb", shape=plaintext];
+  edge [fontname="Helvetica", fontsize=10, color="#64748b", fontcolor="#cbd5e1", penwidth=1.4];
+
+  // ---- SOLID: real hardware integration (E1 client half) ----
+  subgraph cluster_solid {
+    label=<<font color="#86efac" point-size="13"><b>SOLID &#8212; real hardware integration (E1 client half, done)</b></font>>;
+    labelloc="t"; color="#22c55e"; style="rounded"; penwidth=1.6; fontname="Helvetica";
+    kms [label=<
+      <table border="2" color="#4ade80" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#10241f">
+        <tr><td align="left"><font color="#86efac" point-size="12"><b>REAL Toshiba KMS</b></font></td></tr>
+        <tr><td align="left"><font color="#e5e7eb" point-size="10">https://192.168.0.4  (lab LAN)</font></td></tr>
+        <tr><td align="left"><font color="#bbf7d0" point-size="10">mTLS: client_alice.p12 + ca_crt.pem</font></td></tr>
+      </table>>];
+    etsi [label=<
+      <table border="2" color="#4ade80" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#10241f">
+        <tr><td align="left"><font color="#86efac" point-size="12"><b>ETSI GS QKD 014</b></font></td></tr>
+        <tr><td align="left"><font color="#e5e7eb" point-size="10">GET /api/v1/keys/bobsae/enc_keys</font></td></tr>
+        <tr><td align="left"><font color="#bbf7d0" point-size="10">parses key_ID  &#183;  SAE = bobsae</font></td></tr>
+      </table>>];
+    client [label=<
+      <table border="2" color="#4ade80" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#10241f">
+        <tr><td align="left"><font color="#86efac" point-size="12"><b>qkd_client (Rust)</b></font></td></tr>
+        <tr><td align="left"><font color="#e5e7eb" point-size="10">reqwest mTLS &#8594; retrieves the key</font></td></tr>
+        <tr><td align="left"><font color="#bbf7d0" point-size="10">zk_integration_test.rs</font></td></tr>
+      </table>>];
+  }
+
+  zk [label=<
+    <table border="2" color="#fbbf24" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#2a2210">
+      <tr><td align="left"><font color="#fcd34d" point-size="12"><b>ZK-VRF (Groth16 / STARK)</b></font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="10">proves VRF computed from <b>a</b> key &#8212; <b>hides the key</b></font></td></tr>
+      <tr><td align="left"><font color="#fde68a" point-size="10"><b>a simulated 32-byte key &#8594; the SAME proof</b></font></td></tr>
+    </table>>];
+
+  // ---- THE GAP ----
+  subgraph cluster_gap {
+    label=<<font color="#fca5a5" point-size="13"><b>THE GAP &#8212; why it is not convincing yet</b></font>>;
+    labelloc="t"; color="#ef4444"; style="rounded"; penwidth=1.6; fontname="Helvetica";
+    g1 [label=<
+      <table border="2" color="#fb7185" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#2a1520">
+        <tr><td align="left"><font color="#fda4af" point-size="11"><b>1 &#183; provenance not shown</b></font></td></tr>
+        <tr><td align="left"><font color="#fecdd3" point-size="10">ZK proves integrity, not that</font></td></tr>
+        <tr><td align="left"><font color="#fecdd3" point-size="10">the key is genuinely quantum</font></td></tr>
+      </table>>];
+    g2 [label=<
+      <table border="2" color="#fb7185" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#2a1520">
+        <tr><td align="left"><font color="#fda4af" point-size="11"><b>2 &#183; no recorded run</b></font></td></tr>
+        <tr><td align="left"><font color="#fecdd3" point-size="10">hardcoded IP; main() commented;</font></td></tr>
+        <tr><td align="left"><font color="#fecdd3" point-size="10">no key_ID / fingerprint / tx / time</font></td></tr>
+      </table>>];
+    g3 [label=<
+      <table border="2" color="#fb7185" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#2a1520">
+        <tr><td align="left"><font color="#fda4af" point-size="11"><b>3 &#183; stops at the client</b></font></td></tr>
+        <tr><td align="left"><font color="#fecdd3" point-size="10">no key &#8594; attestation &#8594;</font></td></tr>
+        <tr><td align="left"><font color="#fecdd3" point-size="10"><b>finalized on-chain</b></font></td></tr>
+      </table>>];
+  }
+
+  // ---- WHAT CLOSES IT ----
+  subgraph cluster_fix {
+    label=<<font color="#a5b4fc" point-size="13"><b>WHAT CLOSES IT (buildable)</b></font>>;
+    labelloc="t"; color="#6366f1"; style="rounded"; penwidth=1.6; fontname="Helvetica";
+    c1 [label=<
+      <table border="2" color="#818cf8" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#161a33">
+        <tr><td align="left"><font color="#a5b4fc" point-size="11"><b>PQTG co-signs the KMS</b></font></td></tr>
+        <tr><td align="left"><font color="#e0e7ff" point-size="10">delivery transcript &#8594; binds provenance</font></td></tr>
+      </table>>];
+    c2 [label=<
+      <table border="2" color="#818cf8" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#161a33">
+        <tr><td align="left"><font color="#a5b4fc" point-size="11"><b>both SAE ends confirm</b></font></td></tr>
+        <tr><td align="left"><font color="#e0e7ff" point-size="10">the same key_ID  (&#8594; E3 cross-sign)</font></td></tr>
+      </table>>];
+    c3 [label=<
+      <table border="2" color="#818cf8" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#161a33">
+        <tr><td align="left"><font color="#a5b4fc" point-size="11"><b>captured evidence pack</b></font></td></tr>
+        <tr><td align="left"><font color="#e0e7ff" point-size="10">&#8594; finalized attestation tx hash</font></td></tr>
+      </table>>];
+  }
+
+  rule [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#334155", penwidth=1.4,
+        label=<<font color="#e2e8f0" point-size="12"><b>E1 = integration / feasibility &#8212; NOT witness soundness.</b></font>  <font color="#94a3b8" point-size="11">Integration &#8800; security.</font>>];
+
+  kms -> etsi -> client [color="#4ade80", penwidth=2.0];
+  client -> zk [color="#4ade80", penwidth=2.0];
+  zk -> g1 [label="the gap", color="#fb7185", fontcolor="#fda4af", style=dashed];
+  zk -> g2 [color="#fb7185", style=dashed];
+  zk -> g3 [color="#fb7185", style=dashed];
+  g1 -> c1 [label="what convinces", color="#818cf8", fontcolor="#a5b4fc", style=dotted];
+  g2 -> c3 [color="#818cf8", style=dotted];
+  g3 -> c3 [color="#818cf8", style=dotted];
+  c1 -> rule [style=invis];
+  c2 -> rule [style=invis];
+  c3 -> rule [style=invis];
+  { rank=same; g1; g2; g3; }
+  { rank=same; c1; c2; c3; }
+}

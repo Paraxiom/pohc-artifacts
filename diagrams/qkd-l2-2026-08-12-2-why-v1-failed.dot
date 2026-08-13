@@ -1,0 +1,32 @@
+// Diagram 2 — Why v1's coherence witness was gameable, and the fix.
+// One claim: the question is never "clever QBER", it is "whose word must we trust?"
+digraph why_v1 {
+  rankdir=TB; bgcolor="white";
+  graph [fontname="Helvetica", fontsize=15, labelloc="t",
+         label="Why the v1 coherence witness was gameable — and the fix\nThe question is never 'clever QBER'; it is 'whose word do we have to trust?'"];
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", margin="0.18,0.12"];
+  edge [fontname="Helvetica", fontsize=10, color="#444444"];
+
+  subgraph cluster_v1 {
+    label="v1 — RETRACTED";
+    fontname="Helvetica"; fontsize=13; fontcolor="#7b241c";
+    style="rounded,filled"; fillcolor="#fdf2f0"; color="#c0392b";
+    a1 [label="Node self-reports:\n'we are coherent / far apart'", fillcolor="#ffffff", color="#c0392b"];
+    a2 [label="Witness = measured QBER", fillcolor="#ffffff", color="#c0392b"];
+    a3 [label="QBER is driven by LOSS", fillcolor="#ffffff", color="#c0392b"];
+    a4 [label="Adversary: co-locate the nodes\n+ drop in a $50 attenuator\n-> forge ANY loss / QBER curve", fillcolor="#fadbd8", color="#c0392b"];
+    a5 [label="X  GAMED\nQBER, loss, distance are ALL\nparameters the node itself controls", fillcolor="#f5b7b1", color="#922b21"];
+    a1 -> a2 -> a3 -> a4 -> a5;
+  }
+
+  subgraph cluster_fix {
+    label="the fix — non-gameable";
+    fontname="Helvetica"; fontsize=13; fontcolor="#145a32";
+    style="rounded,filled"; fillcolor="#eefaf3"; color="#1e8449";
+    b1 [label="Witness = Bell violation\nCHSH  S > 2", fillcolor="#ffffff", color="#1e8449"];
+    b2 [label="Depends ONLY on observed\ncorrelations — on nothing the\nnode reports about itself", fillcolor="#ffffff", color="#1e8449"];
+    b3 [label="Co-located fakery = a LOCAL\n(classical) model -> capped at S = 2", fillcolor="#ffffff", color="#1e8449"];
+    b4 [label="OK  SOUND\nGenuine entanglement is the\nONLY way past S = 2", fillcolor="#abebc6", color="#145a32"];
+    b1 -> b2 -> b3 -> b4;
+  }
+}

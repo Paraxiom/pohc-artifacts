@@ -1,0 +1,44 @@
+// PoHC explained simply — for any audience, no jargon.
+digraph pohc_simple {
+  bgcolor="#0f1226";
+  rankdir=TB;
+  nodesep=0.6; ranksep=0.7;
+  graph [fontname="Helvetica", fontsize=22, labelloc="t", fontcolor="#f1f5f9",
+         label=<<b>How it works &#8212; in plain words</b><br/><font color="#94a3b8" point-size="13">a blockchain that votes like a board meeting, with a physics notary at the table</font>>];
+  node [fontname="Helvetica", shape=plaintext, fontcolor="#e5e7eb"];
+  edge [fontname="Helvetica", fontsize=12, penwidth=2.0];
+
+  vote [label=<
+    <table border="2" color="#6ee7b7" cellborder="0" cellspacing="0" cellpadding="12" bgcolor="#10241f">
+      <tr><td align="left"><font color="#6ee7b7" point-size="17"><b>1 &#183; THE VOTE  &#8212;  who decides</b></font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="13">Computers ("validators") vote on each new block.</font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="13">A block is <b>final</b> when at least <b>2 out of 3</b> sign it.</font></td></tr>
+      <tr><td align="left"><font color="#d1fae5" point-size="12">Pure math + signatures. <b>Proven correct.</b> Works entirely on its own.</font></td></tr>
+    </table>>];
+
+  notary [label=<
+    <table border="2" color="#22d3ee" cellborder="0" cellspacing="0" cellpadding="12" bgcolor="#0e2a2e">
+      <tr><td align="left"><font color="#67e8f9" point-size="17"><b>2 &#183; THE NOTARY  &#8212;  who vouches</b></font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="13">Each validator shows <b>evidence</b> that its quantum</font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="13">equipment is real, and the evidence goes on the record.</font></td></tr>
+      <tr><td align="left"><font color="#a5f3fc" point-size="12">The strongest evidence is a physics test (a "Bell test") that</font></td></tr>
+      <tr><td align="left"><font color="#a5f3fc" point-size="12"><b>no ordinary computer can fake</b> &#8212; a law of nature, not a policy.</font></td></tr>
+    </table>>];
+
+  bouncer [label=<
+    <table border="2" color="#fb7185" cellborder="0" cellspacing="0" cellpadding="12" bgcolor="#2a1520">
+      <tr><td align="left"><font color="#fda4af" point-size="17"><b>3 &#183; THE PENALTY  &#8212;  lying costs you</b></font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="13">Claim quantum keys <b>without</b> the evidence?</font></td></tr>
+      <tr><td align="left"><font color="#fecdd3" point-size="13">Caught automatically and <b>penalized on the spot</b>.</font></td></tr>
+      <tr><td align="left"><font color="#fda4af" point-size="12">(We tested this: the forged claim was rejected and punished. &#10003;)</font></td></tr>
+    </table>>];
+
+  rule [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#334155", penwidth=1.6,
+        label=<<font color="#e2e8f0" point-size="15"><b>The golden rule:  the notary never votes.</b></font><br/><font color="#94a3b8" point-size="13">If the quantum gear goes dark, the vote continues &#8212; only the vouching pauses.<br/>Decisions come from math. Trust comes from physics. They are never mixed.</font>>];
+
+  notary -> vote  [label="  vouches for the voters", color="#22d3ee", fontcolor="#67e8f9"];
+  notary -> bouncer [label="  catches false claims", color="#fb7185", fontcolor="#fda4af", style=dashed];
+  vote -> rule [style=invis];
+  bouncer -> rule [style=invis];
+  { rank=same; vote; bouncer; }
+}

@@ -1,0 +1,43 @@
+{
+  "run": "pohc-e1-real-2026-08-12",
+  "seed": 20260812,
+  "labels": {
+    "kms": "MOCK",
+    "witness_physics": "SIMULATED",
+    "mix_keys": "REAL",
+    "falcon_signature": "REAL (Falcon-512)",
+    "chain": "REAL (local devnet)",
+    "submission": "REAL (anchor_attestation)",
+    "finality": "REAL (PQ-BFT/COHR)"
+  },
+  "chain_name": "QuantumHarmony Scaling Devnet (1 validators)",
+  "best_at_start": 340,
+  "finalized_at_start": 340,
+  "etsi014_key_ID": "86025c144180faddc8ac4c638fd5ed1b",
+  "endpoint_key_agreement": true,
+  "mixed_key_digest": "86d58a1a6ddf3b24",
+  "witness_chsh_S": 2.8321,
+  "witness_verdict": "PASS",
+  "falcon": {
+    "algo": "Falcon-512",
+    "sig_len": 809,
+    "pk_digest": "52106ced46e479b1",
+    "self_verify_exit": 0
+  },
+  "onchain": {
+    "task_hash": "7a0fb78094fec242149769d95fd138ecdcd1fe59f267e02d0b6b108e5932cb56",
+    "description_hash": "3e059fac93dd87d51222ae4edcc8143915f34fae7d7fc26ae8b121b80e384052",
+    "audit_chain_hash": "f78694f9b883080e2b9fad7528bd6833dbf88170ae45a55e5275744c7ccde04f",
+    "signer_fingerprint": "falcon512:52106ced46e479b14c5aeb8f2c5ffa65",
+    "step_count_milliS": 2832,
+    "provider": "pqtg-etsi014",
+    "tx_hash": "0x23cb5bef400d4cde6262b598c977e5937160ad5fc7ac678d3a217ae5536979a5",
+    "inclusion_xt_blake2": "0xb17b75bc2f22a7c7df65d3924f87580fbf55e341c90414648f4523ae7e0f2381",
+    "inclusion_block": 341,
+    "inclusion_block_hash": "0xb4587a4441ba035a29efc55237812865f3e26b8b9fd65b5ab9bfae1bc61ffd12",
+    "finalized_head_at_check": 345,
+    "FINALIZED": true,
+    "storage_row_key": "0xe2b99ef50e961d0bfa7c7fe5ba0bb8eb0b9c2324b75487bf009ade2ec72a548f5736788dc6a2b5f91aa900fe39742ee97a0fb78094fec242149769d95fd138ecdcd1fe59f267e02d0b6b108e5932cb56",
+    "storage_row_value": "0x0100000000000000"
+  }
+}

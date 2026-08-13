@@ -1,0 +1,26 @@
+// Diagram 1 — Where the trust lives (QKD trust models)
+// One claim: each step removes an assumption about the devices; that is the whole game.
+digraph trust_spectrum {
+  rankdir=LR;
+  bgcolor="white";
+  graph [fontname="Helvetica", fontsize=15, labelloc="t",
+         label="Where the trust lives — QKD trust models\nEach step removes an assumption about the devices (and is harder to build)"];
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", margin="0.2,0.14"];
+  edge [fontname="Helvetica", fontsize=11, penwidth=2.0, color="#555555", fontcolor="#333333"];
+
+  trusted [label="TRUSTED-DEVICE QKD\n(decoy-state BB84)\n\nTrust: source + ALL detectors\nWeak spot: detector side-channels\n(the Makarov quantum hacks)",
+           fillcolor="#fdecea", color="#c0392b", fontcolor="#7b241c"];
+
+  mdi [label="MDI-QKD\n(Lo–Curty–Qi — the paper you kept)\n\nMiddle relay is UNTRUSTED (can be Eve)\nBell-state measurement in the middle\nKills ALL detector side-channels",
+       fillcolor="#fef9e7", color="#b9770e", fontcolor="#7e5109"];
+
+  di [label="DI-QKD\n(device-independent)\n\nTrust NOTHING about the devices\nSecurity = Bell violation (CHSH S > 2)\nStrongest — loophole-free Bell is brutal",
+      fillcolor="#eafaf1", color="#1e8449", fontcolor="#145a32"];
+
+  trusted -> mdi [label="  remove trust in\l  the measurement device\l"];
+  mdi -> di [label="  remove trust in\l  ALL devices\l"];
+
+  note [shape=note, fillcolor="#f4f6f8", color="#7f8c8d", fontcolor="#566573", fontsize=10,
+        label="The witness question for PoHC L2 is exactly this:\nhow far RIGHT can we move, so no validator's\nself-report has to be trusted?"];
+  di -> note [style=dashed, color="#7f8c8d", arrowhead=none];
+}

@@ -1,0 +1,59 @@
+{
+  "run": "pohc-e1-gate-2026-08-12",
+  "seed": 20260812,
+  "labels": {
+    "kms": "MOCK",
+    "witness_physics": "SIMULATED",
+    "mix_keys": "REAL",
+    "falcon_signature": "REAL (Falcon-512)",
+    "chain": "REAL (local devnet, Path-A runtime)",
+    "submission": "REAL (CoherenceAttestation::submit_attestation via generic RPC)",
+    "gate": "REAL (on-chain GATE decides Admitted/Rejected/Slashed)",
+    "tier_claimed": "TrustedDevice (honest: mocked KMS earns no higher)",
+    "mode": "ADVERSARIAL slash test \u2014 forged claim, expect Slashed"
+  },
+  "chain_name": "QuantumHarmony Scaling Devnet (1 validators)",
+  "pallet_index": 30,
+  "best_at_start": 162,
+  "etsi014_key_ID": "7f428ce8fd10c74ad1f34f2f2663f683",
+  "mixed_key_digest": "08fdf91bd3b82f09",
+  "witness_chsh_S": 2.8376,
+  "falcon_sig_digest": "7dff0eb241b70c96",
+  "commitment": "09b5030358772637ef14fbbc7a6af417c93bb105dcd53339ea0d4feb64a23970",
+  "attestation_input": {
+    "round": 0,
+    "nonce": 2,
+    "l_block": 256,
+    "s_milli": 1500,
+    "qber_ppm": 8000,
+    "eps_log2_neg": 64,
+    "tier": "TrustedDevice",
+    "loophole_cert": false
+  },
+  "submit_response": {
+    "hash": "0xc0b3ad882e28cf015f08b96267ceab57cffc435a39e1f57d417895678d7d4798",
+    "nonce": 1,
+    "signer": "571b871855ee9bcd50a8f06bc134f6b50ba675b9a35368cd1a60172b01bc0ec2 (5E2vCay7...)",
+    "status": "pending",
+    "success": true
+  },
+  "onchain": {
+    "inclusion_block": 163,
+    "inclusion_block_hash": "0xe83934bb62e6119a43482a0f90495245ef69abcdf27b648f772f3e17ff33846a",
+    "finalized_head_at_check": 165,
+    "FINALIZED": true
+  },
+  "gate": {
+    "stake_delta": 0,
+    "slashes_delta": 1,
+    "audit_rows": 1,
+    "observed": "SLASHED",
+    "expected": "SLASHED",
+    "stake_rows": {
+      "1a60172b01bc0ec2": 256
+    },
+    "slash_rows": {
+      "1a60172b01bc0ec2": 1
+    }
+  }
+}

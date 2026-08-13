@@ -1,0 +1,12 @@
+PoHC coherence-witness simulation   seed=20260812   N=400,000 samples/term
+classical ceiling (ANY local strategy):  S <= 2      [machine-proven: QHProofs/CHSH.lean]
+Tsirelson quantum bound:                  S <= 2v2 = 2.8284
+------------------------------------------------------------------------
+QUANTUM link (genuine entanglement):  S = 2.8283   E=[0.707, -0.709, 0.706, 0.706]
+CLASSICAL faker ($50 attenuator):     S = 1.9994   E=[0.501, -0.498, 0.501, 0.499]
+------------------------------------------------------------------------
+witness( quantum link ) : PASS   -> witness accepts (genuine quantum correlation)
+witness( classical fake) : REJECT -> capped at the classical ceiling; faker caught
+------------------------------------------------------------------------
+RESULT: LOAD-BEARING CLAIM DEMONSTRATED -- the quantum link crosses the ceiling that,
+        by chsh_classical, no classical/co-located hardware can reach.

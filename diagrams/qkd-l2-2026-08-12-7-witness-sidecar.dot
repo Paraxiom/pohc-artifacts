@@ -1,0 +1,38 @@
+// PoHC E5: the witness is a monitoring sidecar; L3 finality survives a QKD outage.
+digraph e1_sidecar {
+  bgcolor="#0f1226"; rankdir=LR; nodesep=0.5; ranksep=0.9;
+  graph [fontname="Helvetica", fontsize=19, labelloc="t", fontcolor="#f1f5f9",
+         label=<<b>Witness is a SIDECAR, not a gate &#8212; finality survives a QKD outage  [E5]</b><br/><font color="#94a3b8" point-size="12">L3 finalizes in BOTH scenarios; the coherence witness only annotates the block</font>>];
+  node [fontname="Helvetica", shape=plaintext, fontcolor="#e5e7eb"];
+  edge [fontname="Helvetica", fontsize=10, penwidth=1.6];
+
+  wa [label=<
+    <table border="2" color="#4ade80" cellborder="0" cellspacing="0" cellpadding="8" bgcolor="#10241f">
+      <tr><td align="left"><font color="#86efac" point-size="12"><b>A &#183; witness PRESENT</b></font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="10">key_ID ok &#183; S = 2.83 &#8594; PASS</font></td></tr>
+    </table>>];
+  fa [label=<
+    <table border="2" color="#6ee7b7" cellborder="0" cellspacing="0" cellpadding="8" bgcolor="#10241f">
+      <tr><td align="left"><font color="#6ee7b7" point-size="12"><b>FINALIZED @ H</b></font></td></tr>
+      <tr><td align="left"><font color="#d1fae5" point-size="10">3/4 votes</font></td></tr>
+    </table>>];
+  wb [label=<
+    <table border="2" color="#fb7185" cellborder="0" cellspacing="0" cellpadding="8" bgcolor="#2a1520">
+      <tr><td align="left"><font color="#fda4af" point-size="12"><b>B &#183; witness OUTAGE</b></font></td></tr>
+      <tr><td align="left"><font color="#fecdd3" point-size="10">no key &#183; S = UNAVAILABLE</font></td></tr>
+    </table>>];
+  fb [label=<
+    <table border="2" color="#6ee7b7" cellborder="0" cellspacing="0" cellpadding="8" bgcolor="#10241f">
+      <tr><td align="left"><font color="#6ee7b7" point-size="12"><b>FINALIZED @ H+1</b></font></td></tr>
+      <tr><td align="left"><font color="#d1fae5" point-size="10">3/4 votes &#8212; unaffected</font></td></tr>
+    </table>>];
+  note [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#334155", penwidth=1.4,
+        label=<<font color="#e2e8f0" point-size="12"><b>L3 finality never passes through the witness.</b></font><br/><font color="#94a3b8" point-size="10">trust (L2) and agreement (L3) are separate axes &#8212; never collapsed</font>>];
+
+  wa -> fa [label="annotates", color="#4ade80", fontcolor="#86efac"];
+  wb -> fb [label="annotates: unavailable", color="#fb7185", fontcolor="#fda4af", style=dashed];
+  fa -> note [style=invis];
+  fb -> note [style=invis];
+  { rank=same; wa; wb; }
+  { rank=same; fa; fb; }
+}

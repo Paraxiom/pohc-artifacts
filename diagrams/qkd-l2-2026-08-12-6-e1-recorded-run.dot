@@ -1,0 +1,59 @@
+// PoHC E1 recorded-run pipeline: key -> mix -> witness -> attest -> finalize -> evidence pack.
+digraph e1_pipeline {
+  bgcolor="#0f1226"; rankdir=LR; splines=spline; nodesep=0.4; ranksep=0.65;
+  graph [fontname="Helvetica", fontsize=19, labelloc="t", fontcolor="#f1f5f9",
+         label=<<b>E1 recorded-run &#8212; key &#8594; mix &#8594; witness &#8594; attest &#8594; finalize</b><br/><font color="#94a3b8" point-size="12">every step logged to a reproducible evidence pack &#8212; "code that can" becomes "log that did"</font>>];
+  node [fontname="Helvetica", shape=plaintext, fontcolor="#e5e7eb"];
+  edge [fontname="Helvetica", fontsize=9, color="#64748b", fontcolor="#cbd5e1", penwidth=1.4];
+
+  kms [label=<
+    <table border="2" color="#4ade80" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#10241f">
+      <tr><td align="left"><font color="#86efac" point-size="12"><b>ETSI-014 KMS</b></font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="9">issues key_ID + key material</font></td></tr>
+    </table>>];
+  master [label=<
+    <table border="2" color="#22d3ee" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#0e2a2e">
+      <tr><td align="left"><font color="#67e8f9" point-size="11"><b>PQTG master SAE</b></font></td></tr>
+      <tr><td align="left"><font color="#a5f3fc" point-size="9">GET .../enc_keys</font></td></tr>
+    </table>>];
+  slave [label=<
+    <table border="2" color="#22d3ee" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#0e2a2e">
+      <tr><td align="left"><font color="#67e8f9" point-size="11"><b>PQTG slave SAE</b></font></td></tr>
+      <tr><td align="left"><font color="#a5f3fc" point-size="9">GET .../dec_keys?key_ID</font></td></tr>
+    </table>>];
+  mix [label=<
+    <table border="2" color="#22d3ee" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#0e2a2e">
+      <tr><td align="left"><font color="#67e8f9" point-size="11"><b>mix_keys</b></font></td></tr>
+      <tr><td align="left"><font color="#a5f3fc" point-size="9">QKD &#8853; PQC combiner</font></td></tr>
+    </table>>];
+  wit [label=<
+    <table border="2" color="#fbbf24" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#2a2210">
+      <tr><td align="left"><font color="#fcd34d" point-size="11"><b>coherence witness</b></font></td></tr>
+      <tr><td align="left"><font color="#fef3c7" point-size="9">CHSH S = 2.83 &#8594; PASS</font></td></tr>
+    </table>>];
+  att [label=<
+    <table border="2" color="#4ade80" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#10241f">
+      <tr><td align="left"><font color="#86efac" point-size="11"><b>PQTG attestation</b></font></td></tr>
+      <tr><td align="left"><font color="#bbf7d0" point-size="9">Falcon-1024 sign</font></td></tr>
+    </table>>];
+  fin [label=<
+    <table border="2" color="#6ee7b7" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#10241f">
+      <tr><td align="left"><font color="#6ee7b7" point-size="11"><b>L3 finalize</b></font>  <font color="#34d399" point-size="9"><b>PROVEN</b></font></td></tr>
+      <tr><td align="left"><font color="#d1fae5" point-size="9">votes &#8805; &#8968;2N/3&#8969; = 3/4</font></td></tr>
+    </table>>];
+  pack [label=<
+    <table border="2" color="#818cf8" cellborder="0" cellspacing="0" cellpadding="7" bgcolor="#161a33">
+      <tr><td align="left"><font color="#a5b4fc" point-size="11"><b>EVIDENCE PACK</b>  (recorded run)</font></td></tr>
+      <tr><td align="left"><font color="#e0e7ff" point-size="9">key_ID &#183; digests &#183; S &#183; tx_hash &#183; height &#183; ts</font></td></tr>
+    </table>>];
+
+  kms -> master [label="key_ID + key"];
+  kms -> slave  [label="same key by key_ID"];
+  master -> mix [color="#22d3ee"];
+  slave  -> mix [label="agree [E3]", color="#22d3ee", fontcolor="#67e8f9"];
+  mix -> wit [color="#22d3ee"];
+  wit -> att [label="payload = S", color="#fbbf24", fontcolor="#fcd34d"];
+  att -> fin [label="submit", color="#4ade80", penwidth=2.0];
+  fin -> pack [label="tx_hash @ height", color="#818cf8", fontcolor="#a5b4fc", penwidth=2.0];
+  { rank=same; master; slave; }
+}

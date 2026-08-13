@@ -1,0 +1,25 @@
+PoHC E1 recorded-run   seed=20260812   N_validators=4   quorum=3
+============================================================================
+[A: healthy link (witness present)]
+  ETSI-014 key_ID        : 1d4877d73b9e88a29ff4662bcf1cd469
+  endpoint key agreement : True
+  witness CHSH S         : 2.8325   -> PASS
+  mixed(QKD(+)PQC) digest: a2b3637eab8daf10
+  PQTG attestation sig   : 6286a5c84173fcafd7b90e0899389ee2..(Falcon-1024 prod)
+  validator votes        : 4/4  (need 3)
+  FINALIZED              : True   height=1048576
+  tx_hash                : 9db9b5da38a59538e2745475a8e5a9458a0431fb1adc3acb13e27b49dd7e58df
+----------------------------------------------------------------------------
+[B: QKD/witness OUTAGE (sidecar test)]
+  ETSI-014 key_ID        : None
+  endpoint key agreement : None
+  witness CHSH S         : None   -> UNAVAILABLE (link outage)
+  PQTG attestation sig   : 567f108f1e880900d74f3ba3ab0a2696..(Falcon-1024 prod)
+  validator votes        : 4/4  (need 3)
+  FINALIZED              : True   height=1048577
+  tx_hash                : 6409074ee0b15d8c122652bdf72b9d0b2205e9afbcf727170278a4ded72c5bfc
+----------------------------------------------------------------------------
+evidence pack written -> pohc-e1-evidence-2026-08-12.json
+
+KEY POINT: scenario B has NO key and NO witness, yet FINALIZED = True.
+The coherence witness is a monitoring SIDECAR; L3 finality does not depend on it. [E5]

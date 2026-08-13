@@ -1,0 +1,31 @@
+// Diagram 3 — PoHC's three layers and where a sound L2 comes from.
+digraph pohc_l2 {
+  rankdir=TB; bgcolor="white"; compound=true;
+  graph [fontname="Helvetica", fontsize=15, labelloc="t",
+         label="PoHC's three layers — and where a SOUND L2 comes from"];
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", margin="0.18,0.12"];
+  edge [fontname="Helvetica", fontsize=10, color="#444444"];
+
+  subgraph cluster_pohc {
+    label="Proof of Harmonic Coherence"; fontname="Helvetica"; fontsize=13; fontcolor="#1b2631";
+    style="rounded,filled"; fillcolor="#f4f6f8"; color="#5d6d7e";
+    l3 [label="L3 — PQ-BFT finality\n>= ceil(2N/3) Falcon-1024 votes (I_fin)\nSAFETY PROVEN in Lean (8 thms, 0 sorry)\nopen: liveness", fillcolor="#d6eaf8", color="#2471a3"];
+    l2 [label="L2 — COHERENCE WITNESS\nphysical proof of genuine quantum keys\nRESEARCH  (v1 QBER retracted)", fillcolor="#fdebd0", color="#b9770e"];
+    l1 [label="L1 — toroidal topology / spectral gap\nTHEORETICAL (true in quantum sim, null in AI)", fillcolor="#f2f3f4", color="#707b7c"];
+    l1 -> l2 [style=invis]; l2 -> l3 [style=invis];
+  }
+
+  subgraph cluster_ground {
+    label="Sound foundation for L2  -  Waterloo / IQC"; fontname="Helvetica"; fontsize=13; fontcolor="#145a32";
+    style="rounded,filled"; fillcolor="#eafaf1"; color="#1e8449";
+    g1 [label="Certification-ready QKD proofs\nTupkary-Tan-Lutkenhaus\nPhys. Rev. Research 6, 023002 (variable-length)\n+ Rev. Mod. Phys. review (gaps & limits)", fillcolor="#d5f5e3", color="#1e8449"];
+    g2 [label="Trust OFF the nodes:\nBell violation (DI) / untrusted relay (MDI)", fillcolor="#ffffff", color="#1e8449"];
+    g1 -> g2;
+  }
+
+  g2 -> l2 [label="  grounds  ", lhead=cluster_pohc, penwidth=2.2, color="#1e8449", fontcolor="#145a32"];
+
+  gap [shape=note, fillcolor="#fcf3cf", color="#b9770e", fontcolor="#7e5109", fontsize=10,
+       label="OPEN FRONTIER (the collaboration)\nCompose QKD security -> an N-validator\ncoherence witness. No complete practical QKD\nproof existed before ~2024; imperfections are\nstill being combined. -> Barbeau + Tupkary/Lutkenhaus"];
+  l2 -> gap [label="  what's missing  ", style=dashed, color="#b9770e", fontcolor="#7e5109"];
+}

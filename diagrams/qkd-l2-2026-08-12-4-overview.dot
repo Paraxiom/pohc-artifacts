@@ -1,0 +1,62 @@
+// PoHC — final overview. Dark "quantum" ground, jewel-tone HTML-table nodes, ports, semantic colour.
+digraph pohc_overview {
+  bgcolor="#0f1226";
+  rankdir=TB;
+  splines=spline;
+  nodesep=0.55; ranksep=0.8;
+  graph [fontname="Helvetica", fontsize=20, labelloc="t", fontcolor="#f1f5f9",
+         label=<<b>Proof of Harmonic Coherence &#8212; the whole picture</b><br/><font color="#94a3b8" point-size="12">from the quantum advantage to a consensus you can honestly trust</font>>];
+  node [fontname="Helvetica", fontcolor="#e5e7eb"];
+  edge [fontname="Helvetica", fontsize=10, color="#64748b", fontcolor="#cbd5e1", penwidth=1.4];
+
+  quantum [shape=plaintext, label=<
+    <table border="2" color="#22d3ee" cellborder="0" cellspacing="0" cellpadding="8" bgcolor="#0e2a2e">
+      <tr><td align="left"><font color="#67e8f9" point-size="15"><b>QUANTUM ADVANTAGE</b></font><font color="#94a3b8" point-size="10">    why QKD can detect an eavesdropper</font></td></tr>
+      <tr><td align="left"><font color="#a5f3fc" point-size="11">no-cloning  &#8226;  measurement disturbance  &#8226;  non-orthogonal bases</font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="11">Eve must guess the basis &#8594; injects errors &#8594; <b><font color="#67e8f9">QBER &#8593;</font></b> &#8594; caught</font></td></tr>
+    </table>>];
+
+  v1 [shape=plaintext, label=<
+    <table border="2" color="#fb7185" cellborder="0" cellspacing="0" cellpadding="8" bgcolor="#2a1520">
+      <tr><td align="left"><font color="#fda4af" point-size="12"><b>v1 &#8212; QBER as the trust signal</b></font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="10">self-reported;  QBER &#8776; loss &#8776; distance</font></td></tr>
+      <tr><td align="left"><font color="#fecdd3" point-size="10">co-locate + a $50 attenuator &#8594; forge any curve</font></td></tr>
+      <tr><td align="left"><font color="#fb7185" point-size="11"><b>&#10007;  RETRACTED &#8212; gameable</b></font></td></tr>
+    </table>>];
+
+  sound [shape=plaintext, label=<
+    <table border="2" color="#4ade80" cellborder="0" cellspacing="0" cellpadding="8" bgcolor="#10241f">
+      <tr><td align="left"><font color="#86efac" point-size="12"><b>Sound witness &#8212; trust OFF self-report</b></font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="10">Bell violation (S &gt; 2, device-independent)</font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="10">or untrusted relay (MDI-QKD)</font></td></tr>
+      <tr><td align="left"><font color="#bbf7d0" point-size="10">grounded in Tupkary&#8211;Tan&#8211;L&#252;tkenhaus (cert-ready)</font></td></tr>
+      <tr><td align="left"><font color="#4ade80" point-size="11"><b>&#10003;  non-gameable</b></font></td></tr>
+    </table>>];
+
+  stack [shape=plaintext, label=<
+    <table border="0" cellborder="0" cellspacing="5" cellpadding="10">
+      <tr><td port="l3" align="left" bgcolor="#10241f"><font color="#6ee7b7" point-size="13"><b>L3 &#183; PQ-BFT finality</b></font>   <font color="#34d399" point-size="10"><b>PROVEN (Lean)</b></font><br/><font color="#d1fae5" point-size="10">final iff &#8805; &#8968;2N/3&#8969; Falcon-1024 votes  (I_fin)</font></td></tr>
+      <tr><td port="l2" align="left" bgcolor="#2a2210"><font color="#fcd34d" point-size="13"><b>L2 &#183; Coherence witness</b></font>   <font color="#fbbf24" point-size="10"><b>RESEARCH &#8212; the frontier</b></font><br/><font color="#fef3c7" point-size="10">physical proof of genuine quantum keys</font></td></tr>
+      <tr><td port="l1" align="left" bgcolor="#1a1f3a"><font color="#a5b4fc" point-size="13"><b>L1 &#183; Toroidal mesh / spectral gap</b></font>   <font color="#818cf8" point-size="10"><b>OPERATIONAL</b></font><br/><font color="#e0e7ff" point-size="10">tight weave &#8594; low latency, resilience</font></td></tr>
+    </table>>];
+
+  mesh [shape=plaintext, label=<
+    <table border="2" color="#818cf8" cellborder="0" cellspacing="0" cellpadding="8" bgcolor="#161a33">
+      <tr><td align="left"><font color="#a5b4fc" point-size="11"><b>MESH GEOMETRY MONITOR</b></font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="10">pairwise latency must embed in 3D;</font></td></tr>
+      <tr><td align="left"><font color="#e5e7eb" point-size="10">light-speed floor &#8594; proves closeness, not farness</font></td></tr>
+      <tr><td align="left"><font color="#c7d2fe" point-size="10"><b>anomaly-detection only &#8212; never the trust root</b></font></td></tr>
+    </table>>];
+
+  rule [shape=box, style="rounded,filled", fillcolor="#1e293b", color="#334155", penwidth=1.4,
+        label=<<font color="#e2e8f0" point-size="12"><b>the discipline &#8212; never collapse the layers</b></font><br/><font color="#94a3b8" point-size="10">trust = L2 (Bell / MDI)     &#183;     performance = L1     &#183;     proven = L3     &#183;     never &#8220;unbreakable&#8221;</font>>];
+
+  { rank=same; v1; sound; }
+
+  quantum -> v1       [label="the naive path", color="#fb7185", fontcolor="#fda4af", style=dashed];
+  quantum -> sound    [label="the honest path", color="#4ade80", fontcolor="#86efac", penwidth=2.0];
+  v1 -> sound         [label="lesson", color="#64748b", fontcolor="#94a3b8", style=dotted, constraint=false];
+  sound -> stack:l2:w [label="grounds L2", color="#4ade80", fontcolor="#86efac", penwidth=2.0];
+  stack:l1:e -> mesh  [label="exposes geometry", color="#818cf8", fontcolor="#a5b4fc", style=dashed];
+  stack -> rule       [style=invis];
+}
