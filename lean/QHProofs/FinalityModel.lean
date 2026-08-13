@@ -49,16 +49,6 @@ structure Certificate {n : ℕ} {Block : Type*} (S : Setting n Block) (b : Block
   hcard : quorum n ≤ voters.card
   hvoted : ∀ v ∈ voters, S.votes v b
 
-/-- Arithmetic core for the deployed rule: two ⌈2n/3⌉-quorums out of n overlap
-    in strictly more than f validators whenever 3f < n. -/
-theorem quorum_overlap_exceeds_byz (n f q₁ q₂ u : ℕ)
-    (hf : 3 * f < n)
-    (hq₁ : quorum n ≤ q₁) (hq₂ : quorum n ≤ q₂)
-    (hu : u ≤ n) (hie : q₁ + q₂ = u + (q₁ + q₂ - u)) :
-    f < q₁ + q₂ - u := by
-  unfold quorum at hq₁ hq₂
-  omega
-
 /-- **Finality safety for the deployed rule.** Two certificates at the same
     height name the same block: their voter sets overlap in more validators
     than there are Byzantine ones, so an honest validator signed both, and an

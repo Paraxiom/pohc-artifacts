@@ -54,8 +54,12 @@ theorem chsh_abs_pointwise (a a' b b' : ℝ)
     distribution `p` over hidden states `ι`, and any `±1`-valued local response
     functions `A, A', B, B'`, the expected CHSH value satisfies `|E[CHSH]| ≤ 2`.
 
-    This is the bound a classical strategy cannot beat; a measured `S > 2`
-    certifies genuine (non-local) quantum correlations. -/
+    This is the bound no local classical strategy can beat in expectation.
+    Scope: an *observed* `S > 2` indicates correlations outside the LHV class
+    only when the CHSH assumptions are enforced (settings independent of the
+    devices, no cross-wing communication, no post-selection); without loophole
+    control it is just a reported number. Finite-sample estimates can also
+    exceed the bound by fluctuation. -/
 theorem chsh_classical {ι : Type*} [Fintype ι]
     (p A A' B B' : ι → ℝ)
     (hp0 : ∀ i, 0 ≤ p i) (hp1 : ∑ i, p i = 1)

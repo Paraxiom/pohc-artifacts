@@ -3,7 +3,7 @@
 
   Integer counting lemmas for BFT quorum arithmetic (strict > 2n/3 form).
 
-  Honest description: eight short `omega`/`rfl` lemmas on natural numbers.
+  Honest description: six short `omega` lemmas on natural numbers.
   There is no model of validators, votes, blocks, or heights in this file,
   and the threshold used is the STRICT inequality q*3 > n*2, which differs
   from the deployed ⌈2N/3⌉ rule when N is divisible by 3 (at N = 3: strict
@@ -46,18 +46,6 @@ theorem quorum_overlap_exceeds_byzantine (n q₁ q₂ byzantine : ℕ) (_hn : n 
     (hq₁_le : q₁ ≤ n) (_hq₂_le : q₂ ≤ n)
     (h_byz : byzantine * 3 < n) :
     q₁ + q₂ - n > byzantine := by omega
-
-/-! ## Voting and validator thresholds -/
-
-/-- Voting period is 10 blocks. -/
-def VOTING_PERIOD : ℕ := 10
-
-/-- Finalization requires waiting the full voting period. -/
-theorem voting_period_bounded : VOTING_PERIOD = 10 := by rfl
-
-/-- Validator addition requires > 50% approval. -/
-theorem validator_addition_threshold (votes total : ℕ) (_ht : total ≥ 1)
-    (h : votes * 2 > total) : votes ≥ 1 := by omega
 
 /-- 2n/3 > n/2 for n ≥ 1: supermajority implies simple majority.
     Encoded as: if q * 3 > n * 2, then q * 2 > n. -/

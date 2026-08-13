@@ -19,7 +19,7 @@ Three modules, and only three, because the paper claims exactly this in Lean:
   height name the same block. `n3_forces_f0`: at N = 3 the hypothesis forces
   f = 0 — the deployed 2-of-3 rule tolerates no Byzantine validator; tolerance
   begins at N = 4. Model-level; no refinement to the implementation; safety only.
-- **`QHProofs/Consensus.lean`** — eight short integer counting lemmas for the
+- **`QHProofs/Consensus.lean`** — six short integer counting lemmas for the
   quorum arithmetic in *strict* (q·3 > n·2) form. No validators, votes, blocks,
   or heights appear in this file; it is arithmetic, and its header says so.
 - **`QHProofs/CHSH.lean`** — `chsh_classical`: any finite local-hidden-variable
