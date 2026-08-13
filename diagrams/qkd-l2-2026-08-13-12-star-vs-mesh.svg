@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1720 780" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1720" height="780" fill="#0d1024"/>
+
+  <!-- ===== headers ===== -->
+  <text x="430" y="52" text-anchor="middle" fill="#67e8f9" font-size="24" font-weight="bold">PHYSICS &#8212; what quantum correlations allow</text>
+  <text x="1290" y="52" text-anchor="middle" fill="#f5d67b" font-size="24" font-weight="bold">DATA &#8212; what classical records allow</text>
+
+  <!-- ===== left: bipartite Bell ===== -->
+  <g>
+    <circle cx="180" cy="170" r="26" fill="#131733" stroke="#67e8f9" stroke-width="2.5"/>
+    <circle cx="440" cy="170" r="26" fill="#131733" stroke="#67e8f9" stroke-width="2.5"/>
+    <path d="M 206 170 C 260 140, 300 200, 354 170 S 400 150, 414 168" fill="none" stroke="#c084fc" stroke-width="3"/>
+    <text x="180" y="176" text-anchor="middle" fill="#e5e7eb" font-size="15">A</text>
+    <text x="440" y="176" text-anchor="middle" fill="#e5e7eb" font-size="15">B</text>
+    <text x="310" y="232" text-anchor="middle" fill="#cbd5e1" font-size="17">bipartite Bell test</text>
+    <text x="310" y="254" text-anchor="middle" fill="#94a3b8" font-size="13.5">one entangled pair &#8212; exactly two parties</text>
+  </g>
+
+  <!-- ===== left: MDI star ===== -->
+  <g>
+    <rect x="586" y="146" width="52" height="52" rx="6" fill="#131733" stroke="#fbbf24" stroke-width="2.5"/>
+    <text x="612" y="178" text-anchor="middle" fill="#fcd34d" font-size="15">R</text>
+    <g stroke="#c084fc" stroke-width="2.2" fill="none">
+      <path d="M 612 146 C 606 110, 618 96, 612 76"/>
+      <path d="M 638 172 C 676 166, 690 178, 724 172"/>
+      <path d="M 612 198 C 606 234, 618 248, 612 268"/>
+      <path d="M 586 172 C 548 166, 534 178, 500 172"/>
+    </g>
+    <circle cx="612" cy="58" r="18" fill="#131733" stroke="#67e8f9" stroke-width="2.2"/>
+    <circle cx="742" cy="172" r="18" fill="#131733" stroke="#67e8f9" stroke-width="2.2"/>
+    <circle cx="612" cy="286" r="18" fill="#131733" stroke="#67e8f9" stroke-width="2.2"/>
+    <circle cx="482" cy="172" r="18" fill="#131733" stroke="#67e8f9" stroke-width="2.2"/>
+    <text x="612" y="340" text-anchor="middle" fill="#cbd5e1" font-size="17">MDI star</text>
+    <text x="612" y="362" text-anchor="middle" fill="#94a3b8" font-size="13.5">relay R measures &#8212; and is <tspan fill="#fcd34d">untrusted</tspan></text>
+  </g>
+
+  <!-- constraint note -->
+  <text x="430" y="420" text-anchor="middle" fill="#94a3b8" font-size="14" font-style="italic">no-cloning + monogamy: there is no physical all-to-all quantum mesh</text>
+
+  <!-- ===== bridge ===== -->
+  <g>
+    <path d="M 810 210 L 990 210" stroke="#94a3b8" stroke-width="2.6"/>
+    <polygon points="1002,210 986,202 986,218" fill="#94a3b8"/>
+    <text x="906" y="188" text-anchor="middle" fill="#e5e7eb" font-size="15" font-weight="bold">measure &#8594; collapse</text>
+    <text x="906" y="238" text-anchor="middle" fill="#94a3b8" font-size="13">the co-signed classical record</text>
+    <text x="906" y="256" text-anchor="middle" fill="#94a3b8" font-size="13">replicates freely</text>
+  </g>
+
+  <!-- ===== right: gossip mesh (K5) ===== -->
+  <g>
+    <!-- pentagon nodes -->
+    <g stroke="#64748b" stroke-width="1.8">
+      <line x1="1290" y1="96"  x2="1425" y2="194"/>
+      <line x1="1290" y1="96"  x2="1155" y2="194"/>
+      <line x1="1290" y1="96"  x2="1373" y2="352"/>
+      <line x1="1290" y1="96"  x2="1207" y2="352"/>
+      <line x1="1425" y1="194" x2="1155" y2="194"/>
+      <line x1="1425" y1="194" x2="1373" y2="352"/>
+      <line x1="1425" y1="194" x2="1207" y2="352"/>
+      <line x1="1155" y1="194" x2="1373" y2="352"/>
+      <line x1="1155" y1="194" x2="1207" y2="352"/>
+      <line x1="1373" y1="352" x2="1207" y2="352"/>
+    </g>
+    <g>
+      <circle cx="1290" cy="96"  r="22" fill="#131733" stroke="#e5e7eb" stroke-width="2"/>
+      <circle cx="1425" cy="194" r="22" fill="#131733" stroke="#e5e7eb" stroke-width="2"/>
+      <circle cx="1155" cy="194" r="22" fill="#131733" stroke="#e5e7eb" stroke-width="2"/>
+      <circle cx="1373" cy="352" r="22" fill="#131733" stroke="#e5e7eb" stroke-width="2"/>
+      <circle cx="1207" cy="352" r="22" fill="#131733" stroke="#e5e7eb" stroke-width="2"/>
+    </g>
+    <!-- gold record dot on every node -->
+    <g fill="#d4a943">
+      <circle cx="1302" cy="86" r="6"/><circle cx="1437" cy="184" r="6"/><circle cx="1167" cy="184" r="6"/>
+      <circle cx="1385" cy="342" r="6"/><circle cx="1219" cy="342" r="6"/>
+    </g>
+    <text x="1290" y="420" text-anchor="middle" fill="#cbd5e1" font-size="17">gossip mesh &#8212; independent of the physical layout</text>
+    <text x="1290" y="442" text-anchor="middle" fill="#94a3b8" font-size="13.5">every node holds every co-signed record <tspan fill="#d4a943">&#9679;</tspan> &#8212; none holds the coherence</text>
+  </g>
+
+  <!-- ===== bottom band: three routes ===== -->
+  <line x1="60" y1="480" x2="1660" y2="480" stroke="#334155" stroke-width="1.2"/>
+  <text x="860" y="516" text-anchor="middle" fill="#f1f5f9" font-size="20" font-weight="bold">three routes to an N-party witness</text>
+
+  <!-- (a) tiling -->
+  <g>
+    <g stroke="#c084fc" stroke-width="1.8" fill="none">
+      <path d="M 230 610 C 260 596, 290 624, 320 610"/>
+      <path d="M 230 610 C 244 646, 232 676, 240 700"/>
+      <path d="M 320 610 C 306 646, 318 676, 310 700"/>
+      <path d="M 240 706 C 268 720, 288 696, 312 706"/>
+      <path d="M 230 610 C 268 650, 282 664, 312 703"/>
+      <path d="M 320 610 C 282 650, 268 664, 238 703"/>
+    </g>
+    <circle cx="228" cy="608" r="15" fill="#131733" stroke="#67e8f9" stroke-width="2"/>
+    <circle cx="322" cy="608" r="15" fill="#131733" stroke="#67e8f9" stroke-width="2"/>
+    <circle cx="238" cy="704" r="15" fill="#131733" stroke="#67e8f9" stroke-width="2"/>
+    <circle cx="312" cy="704" r="15" fill="#131733" stroke="#67e8f9" stroke-width="2"/>
+    <text x="430" y="640" fill="#e5e7eb" font-size="16" font-weight="bold">(a) tile pairwise witnesses</text>
+    <text x="430" y="664" fill="#94a3b8" font-size="13.5">O(N&#178;) physical links &#8212; realizable, does not scale</text>
+  </g>
+
+  <!-- (b) overlapping stars -->
+  <g>
+    <rect x="740" y="596" width="34" height="34" rx="5" fill="#131733" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="836" y="652" width="34" height="34" rx="5" fill="#131733" stroke="#fbbf24" stroke-width="2"/>
+    <g stroke="#c084fc" stroke-width="1.7" fill="none">
+      <path d="M 757 596 L 757 566"/><path d="M 740 613 L 706 613"/><path d="M 757 630 L 757 660"/>
+      <path d="M 853 652 L 853 622"/><path d="M 870 669 L 904 669"/><path d="M 853 686 L 853 716"/>
+    </g>
+    <circle cx="757" cy="554" r="12" fill="#131733" stroke="#67e8f9" stroke-width="1.8"/>
+    <circle cx="694" cy="613" r="12" fill="#131733" stroke="#67e8f9" stroke-width="1.8"/>
+    <circle cx="757" cy="672" r="12" fill="#131733" stroke="#67e8f9" stroke-width="1.8"/>
+    <circle cx="853" cy="610" r="12" fill="#131733" stroke="#67e8f9" stroke-width="1.8"/>
+    <circle cx="916" cy="669" r="12" fill="#131733" stroke="#67e8f9" stroke-width="1.8"/>
+    <circle cx="853" cy="728" r="12" fill="#131733" stroke="#67e8f9" stroke-width="1.8"/>
+    <text x="960" y="640" fill="#e5e7eb" font-size="16" font-weight="bold">(b) overlapping MDI stars</text>
+    <text x="960" y="664" fill="#94a3b8" font-size="13.5">&#8805; 2 relays &#8212; no single relay a trusted point</text>
+  </g>
+
+  <!-- (c) GHZ -->
+  <g>
+    <circle cx="1345" cy="650" r="42" fill="#1c1430" stroke="#c084fc" stroke-width="2.5" opacity="0.9"/>
+    <text x="1345" y="657" text-anchor="middle" fill="#d8b4fe" font-size="15" font-weight="bold">GHZ</text>
+    <g stroke="#c084fc" stroke-width="2" fill="none">
+      <path d="M 1345 608 L 1345 572"/><path d="M 1385 636 L 1420 616"/><path d="M 1385 666 L 1420 686"/>
+      <path d="M 1305 636 L 1270 616"/><path d="M 1305 666 L 1270 686"/>
+    </g>
+    <circle cx="1345" cy="560" r="13" fill="#131733" stroke="#67e8f9" stroke-width="1.8"/>
+    <circle cx="1432" cy="610" r="13" fill="#131733" stroke="#67e8f9" stroke-width="1.8"/>
+    <circle cx="1432" cy="692" r="13" fill="#131733" stroke="#67e8f9" stroke-width="1.8"/>
+    <circle cx="1258" cy="610" r="13" fill="#131733" stroke="#67e8f9" stroke-width="1.8"/>
+    <circle cx="1258" cy="692" r="13" fill="#131733" stroke="#67e8f9" stroke-width="1.8"/>
+    <text x="1530" y="640" fill="#e5e7eb" font-size="16" font-weight="bold">(c) multipartite GHZ</text>
+    <text x="1530" y="664" fill="#94a3b8" font-size="13.5">the only genuine N-party witness</text>
+    <text x="1530" y="686" fill="#c084fc" font-size="13.5" font-weight="bold">repeater-hard &#8212; OPEN</text>
+  </g>
+</svg>
