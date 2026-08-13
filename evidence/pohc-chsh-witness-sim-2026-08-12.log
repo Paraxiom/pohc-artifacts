@@ -1,12 +1,15 @@
 PoHC coherence-witness simulation   seed=20260812   N=400,000 samples/term
-classical ceiling (ANY local strategy):  S <= 2      [machine-proven: QHProofs/CHSH.lean]
+classical ceiling (any LOCAL strategy, in expectation):  S <= 2      [machine-proven: QHProofs/CHSH.lean]
 Tsirelson quantum bound:                  S <= 2v2 = 2.8284
 ------------------------------------------------------------------------
-QUANTUM link (genuine entanglement):  S = 2.8283   E=[0.707, -0.709, 0.706, 0.706]
-CLASSICAL faker ($50 attenuator):     S = 1.9994   E=[0.501, -0.498, 0.501, 0.499]
+QUANTUM arm (sampled ideal model):    S = 2.8283   E=[0.707, -0.709, 0.706, 0.706]
+CLASSICAL arm (optimal sampled LHV):       S = 1.9994   E=[0.501, -0.498, 0.501, 0.499]
 ------------------------------------------------------------------------
-witness( quantum link ) : PASS   -> witness accepts (genuine quantum correlation)
-witness( classical fake) : REJECT -> capped at the classical ceiling; faker caught
+witness( quantum arm )  : PASS   -> witness accepts (sampled quantum model above the LHV ceiling)
+witness( classical arm ): REJECT -> at or below the classical ceiling
 ------------------------------------------------------------------------
-RESULT: LOAD-BEARING CLAIM DEMONSTRATED -- the quantum link crosses the ceiling that,
-        by chsh_classical, no classical/co-located hardware can reach.
+RESULT: SIMULATION CONSISTENT WITH THEORY -- the sampled quantum model exceeds the LHV
+        ceiling (machine-checked: chsh_classical); the sampled optimal LHV strategy
+        does not. Simulated physics: validates the estimator and threshold logic,
+        not any device. The bound binds co-located hardware only under externally
+        enforced CHSH assumptions (the device-independent tier).

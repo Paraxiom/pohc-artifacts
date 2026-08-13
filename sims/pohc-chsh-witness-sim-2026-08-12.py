@@ -2,19 +2,21 @@
 """
 PoHC coherence-witness simulation -- CHSH on the entanglement field (2026-08-12).
 
-LOAD-BEARING claim, demonstrated executably:
-  * a genuine quantum (entangled) link violates CHSH:  S -> 2*sqrt(2) ~ 2.828  -> witness PASSES
-  * the BEST classical / local / co-located faker ("$50 attenuator") is capped: S <= 2 -> witness REJECTS
+What this simulation shows (SIMULATED physics; it validates the estimator and
+threshold logic, not any device):
+  * a sampled ideal entangled model approaches S -> 2*sqrt(2) ~ 2.828  -> witness accepts
+  * a sampled OPTIMAL local-hidden-variable strategy stays at S <= 2   -> witness rejects
 
 This is the numerical companion to the machine-checked Lean theorem
   QHProofs/CHSH.lean :: chsh_classical   ( |E[CHSH]| <= 2 for every local hidden-variable model ),
-which PROVES no classical strategy can exceed 2. Here we watch the quantum side cross that
-ceiling by sampling, and the strongest classical faker fail to.
+which proves no LOCAL classical strategy exceeds 2 in expectation. Here we sample both sides.
+Scope caveat (same as the paper's): the bound constrains a co-located or node-controlled
+rig only when the CHSH assumptions are externally enforced (settings independent of the
+devices, no cross-wing communication, no post-selection) -- the device-independent tier.
 
-WHY no classical hardware can forge it: room-temperature silicon (~1e9 electrons/gate, strong
-300 K thermal coupling) decoheres in ~femtoseconds. It cannot hold the coherent phase /
-entanglement needed to exceed S=2. Analog != quantum: a continuum of noisy classical voltages
-is still a definite LOCAL state, so it lives under the S<=2 ceiling.
+Physical intuition (not a proof): room-temperature silicon decoheres in ~femtoseconds and
+holds no entanglement, so any strategy it implements is local-classical and, under enforced
+CHSH assumptions, Tsirelson-blind: bounded by S <= 2 in expectation.
 
 Honest scope: this demonstrates the PRINCIPLE under an ideal Bell model. It does NOT prove
 physical realization (loophole-free entanglement over distance) or composition into an
@@ -35,7 +37,7 @@ SETTINGS = [(a0, b0), (a0, b1), (a1, b0), (a1, b1)]
 SIGNS    = [+1, -1, +1, +1]          # S = E(a0,b0) - E(a0,b1) + E(a1,b0) + E(a1,b1)
 N = 400_000                          # samples per correlation term
 
-# ---------- 1. QUANTUM source: Phi+ Bell state (photon polarization) ----------
+# ---------- 1. QUANTUM arm: sampled ideal Phi+ Bell-state model ----------
 # Joint probs at analyzer angles a,b:  P(agree)=cos^2(a-b), P(disagree)=sin^2(a-b)
 #   => E(a,b) = <AB> = cos(2(a-b))       (Tsirelson-saturating with the settings above)
 def sample_quantum_E(a, b, n):
@@ -45,10 +47,11 @@ def sample_quantum_E(a, b, n):
         acc += 1 if random.random() < p_agree else -1
     return acc / n
 
-# ---------- 2. CLASSICAL faker: strongest local-hidden-variable / co-located strategy ----------
-# Shared classical randomness lambda (the "attenuator seed") known to BOTH co-located parties.
-# Deterministic local outputs A(x,lambda), B(y,lambda) -- the most a classical adversary can do.
-# Bell/CHSH (and chsh_classical.lean) guarantee this can never exceed S=2; the optimal one hits 2.
+# ---------- 2. CLASSICAL arm: optimal local-hidden-variable strategy ----------
+# Shared classical randomness lambda; deterministic local outputs A(x,lambda), B(y,lambda).
+# This is the strongest strategy INSIDE the LHV class the theorem covers; chsh_classical
+# bounds its expectation at 2, and the optimal one approaches 2. (A co-located rig that
+# sees both settings is OUTSIDE this class and is not bounded here.)
 def A_out(x, lam):
     return 1 if math.cos(2 * (x - lam)) >= 0 else -1
 def B_out(y, lam):
@@ -67,25 +70,28 @@ def chsh(sampler):
 THRESH, MARGIN = 2.0, 0.03  # finite-sample guard band above the classical ceiling
 
 print(f"PoHC coherence-witness simulation   seed={SEED}   N={N:,} samples/term")
-print(f"classical ceiling (ANY local strategy):  S <= 2      [machine-proven: QHProofs/CHSH.lean]")
+print(f"classical ceiling (any LOCAL strategy, in expectation):  S <= 2      [machine-proven: QHProofs/CHSH.lean]")
 print(f"Tsirelson quantum bound:                  S <= 2v2 = {2*math.sqrt(2):.4f}")
 print("-" * 72)
 
 Sq, tq = chsh(sample_quantum_E)
 Sc, tc = chsh(sample_classical_E)
-print(f"QUANTUM link (genuine entanglement):  S = {Sq:.4f}   E={[round(x,3) for x in tq]}")
-print(f"CLASSICAL faker ($50 attenuator):     S = {Sc:.4f}   E={[round(x,3) for x in tc]}")
+print(f"QUANTUM arm (sampled ideal model):    S = {Sq:.4f}   E={[round(x,3) for x in tq]}")
+print(f"CLASSICAL arm (optimal sampled LHV):       S = {Sc:.4f}   E={[round(x,3) for x in tc]}")
 print("-" * 72)
 
 def verdict(S):
-    return ("PASS   -> witness accepts (genuine quantum correlation)"
+    return ("PASS   -> witness accepts (sampled quantum model above the LHV ceiling)"
             if S > THRESH + MARGIN else
-            "REJECT -> capped at the classical ceiling; faker caught")
-print(f"witness( quantum link ) : {verdict(Sq)}")
-print(f"witness( classical fake) : {verdict(Sc)}")
+            "REJECT -> at or below the classical ceiling")
+print(f"witness( quantum arm )  : {verdict(Sq)}")
+print(f"witness( classical arm ): {verdict(Sc)}")
 print("-" * 72)
 ok = (Sq > THRESH + MARGIN) and (Sc <= THRESH + MARGIN)
 print("RESULT:",
-      "LOAD-BEARING CLAIM DEMONSTRATED -- the quantum link crosses the ceiling that,\n"
-      "        by chsh_classical, no classical/co-located hardware can reach."
+      "SIMULATION CONSISTENT WITH THEORY -- the sampled quantum model exceeds the LHV\n"
+      "        ceiling (machine-checked: chsh_classical); the sampled optimal LHV strategy\n"
+      "        does not. Simulated physics: validates the estimator and threshold logic,\n"
+      "        not any device. The bound binds co-located hardware only under externally\n"
+      "        enforced CHSH assumptions (the device-independent tier)."
       if ok else "UNEXPECTED -- inspect settings/seed.")
