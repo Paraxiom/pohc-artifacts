@@ -10,17 +10,22 @@ repository private; these artifacts are the independently checkable claims).
 ## What is here
 
 ### `lean/` — the paper's entire Lean inventory, deliberately minimal
-Two modules, and only two, because the paper claims exactly two things in Lean:
+Three modules, and only three, because the paper claims exactly this in Lean:
 
+- **`QHProofs/FinalityModel.lean`** — the certificate-level finality-safety
+  theorem for the exact deployed rule: validators, a vote relation, a Byzantine
+  set with 3f < N, honest single-voting, and certificates of size ≥ ⌈2N/3⌉
+  (computed as (2N+2)/3 in ℕ). `finality_unique`: two certificates at one
+  height name the same block. `n3_forces_f0`: at N = 3 the hypothesis forces
+  f = 0 — the deployed 2-of-3 rule tolerates no Byzantine validator; tolerance
+  begins at N = 4. Model-level; no refinement to the implementation; safety only.
+- **`QHProofs/Consensus.lean`** — eight short integer counting lemmas for the
+  quorum arithmetic in *strict* (q·3 > n·2) form. No validators, votes, blocks,
+  or heights appear in this file; it is arithmetic, and its header says so.
 - **`QHProofs/CHSH.lean`** — `chsh_classical`: any finite local-hidden-variable
-  model (finite hidden-state space, deterministic ±1 responses, convex weights)
-  satisfies |E[CHSH]| ≤ 2. This is the elementary bound, mechanized because the
-  on-chain gate slashes against it. Substantially deeper CHSH formalization
-  exists elsewhere (Zhao & Yu, "Formalizing CHSH Rigidity in Lean 4",
-  arXiv:2604.03884); this is the floor, not the height.
-- **`QHProofs/Consensus.lean`** — eight finality-safety lemmas by quorum
-  intersection for the ⌈2N/3⌉ vote rule. Model-level, safety-only. No liveness,
-  and no refinement proof connecting the model to the running implementation.
+  model (deterministic ±1 responses, convex weights) satisfies |E[CHSH]| ≤ 2.
+  The elementary bound the on-chain gate slashes against — the floor, not the
+  height (cf. Zhao & Yu, "Formalizing CHSH Rigidity in Lean 4", arXiv:2604.03884).
 
 Verify:
 

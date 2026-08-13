@@ -1,24 +1,21 @@
 /-
   QHProofs.CHSH
 
-  Classical CHSH (Bell) bound — the formal root of the procedural-fairness /
-  entanglement-certified stake in Proof of Coherence v2/v3.
+  The classical CHSH (Bell) bound, mechanized.
 
   Key results:
     - chsh_pointwise      — for ±1 outcomes, the CHSH value lies in [-2, 2]
     - chsh_abs_pointwise  — |CHSH value| ≤ 2 (pointwise)
-    - chsh_classical      — |E[CHSH]| ≤ 2 for ANY local probability distribution
-                            (the classical / local-hidden-variable bound)
+    - chsh_classical      — |E[CHSH]| ≤ 2 for any finite local (hidden-variable)
+                            distribution over deterministic ±1 responses
 
-  Significance: a violation S > 2 is therefore impossible for any classical
-  (local) strategy; quantum mechanics allows S ≤ 2√2 (Tsirelson — a harder
-  follow-on, left as future work, NOT a `sorry`). PoC v3 uses S ≥ S_min as the
-  unforgeable, Tsirelson-capped, proximity-flat stake primitive.
+  Scope, stated plainly: this is the elementary classical bound and nothing
+  more. It does not formalize the Tsirelson bound, the convexity reduction of
+  stochastic strategies, or any quantum object. Substantially deeper CHSH
+  formalization exists (Zhao & Yu, "Formalizing CHSH Rigidity in Lean 4",
+  arXiv:2604.03884); this file is the floor of that edifice.
 
-  Mirrors: docs/proof-of-coherence-v2/ (the Proof of Coherence v2 paper).
-  Tier 3 verification (Lean 4). Zero sorries.
-
-  NOTE: written to compile against Mathlib (Lean 4.27.0); verify with `lake build`.
+  Zero `sorry`. No axioms beyond Lean's standard base via Mathlib.
 -/
 
 import Mathlib

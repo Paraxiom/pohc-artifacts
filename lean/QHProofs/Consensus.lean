@@ -1,16 +1,14 @@
 /-
   QHProofs.Consensus
 
-  Byzantine Fault Tolerance and finality properties for QuantumHarmony.
+  Integer counting lemmas for BFT quorum arithmetic (strict > 2n/3 form).
 
-  Key results:
-    - bft_no_two_quorums_disagree — two 2n/3 quorums overlap by > n/3
-    - bft_quorum_has_honest       — quorum must contain honest nodes
-    - finality_unique             — one finalized block per height
-    - supermajority_gt_half       — 2n/3 > n/2 for n ≥ 1
-
-  Mirrors: pallets/consensus/src/lib.rs constants.
-  Tier 3 verification (Lean 4).
+  Honest description: eight short `omega`/`rfl` lemmas on natural numbers.
+  There is no model of validators, votes, blocks, or heights in this file,
+  and the threshold used is the STRICT inequality q*3 > n*2, which differs
+  from the deployed ⌈2N/3⌉ rule when N is divisible by 3 (at N = 3: strict
+  needs 3 votes, ⌈2N/3⌉ needs 2). For the certificate-level finality-safety
+  theorem for the exact deployed rule, see QHProofs.FinalityModel.
 -/
 
 import Mathlib.Tactic.NormNum
@@ -39,10 +37,11 @@ theorem bft_quorum_has_honest (n honest quorum : ℕ) (_hn : n ≥ 1)
     (_h_honest_le : honest ≤ n) (_h_quorum_le : quorum ≤ n) :
     honest + quorum > n := by omega
 
-/-- Two valid certificates at the same height must agree, because
-    any two quorums overlap in > n/3 validators (more than the max
-    byzantine count), so at least one honest validator signed both. -/
-theorem finality_unique (n q₁ q₂ byzantine : ℕ) (_hn : n ≥ 1)
+/-- Integer form only: two strict quorums out of n overlap in more members
+    than the Byzantine count. No certificates, blocks, or heights appear
+    here; for the certificate-level uniqueness statement see
+    `QHProofs.FinalityModel.finality_unique`. -/
+theorem quorum_overlap_exceeds_byzantine (n q₁ q₂ byzantine : ℕ) (_hn : n ≥ 1)
     (hq₁ : q₁ * 3 > n * 2) (hq₂ : q₂ * 3 > n * 2)
     (hq₁_le : q₁ ≤ n) (_hq₂_le : q₂ ≤ n)
     (h_byz : byzantine * 3 < n) :
