@@ -1,7 +1,7 @@
 # PoHC paper artifacts
 
-Companion artifacts for *"Anchoring Consensus in Quantum Key Distribution: a
-Formally-Verified Post-Quantum Layer-1 and the Open Problem of Coherence
+Companion artifacts for *"Anchoring Consensus in Quantum Key Distribution: a Post-Quantum
+Layer-1 with Machine-Checked Finality Safety and the Open Problem of Coherence
 Witnessing"* (S. Cormier, Paraxiom Technologies, 2026).
 
 Extracted from the QuantumHarmony workspace at commit `10d5fd9` (source
