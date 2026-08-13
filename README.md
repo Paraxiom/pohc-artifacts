@@ -1,7 +1,7 @@
 # PoHC paper artifacts
 
-Companion artifacts for *"Anchoring Consensus in Quantum Key Distribution Without Overclaiming: a
-Retraction, a Model-Level Finality Lemma, and a Labeled Integration"* (S. Cormier, Paraxiom Technologies, 2026).
+Companion artifacts for *"QKD Evidence in Byzantine Consensus: Architecture, a Model-Level
+Finality Lemma, and an Open Witness Problem"* (S. Cormier, Paraxiom Technologies, 2026).
 
 Extracted from the QuantumHarmony workspace at commit `10d5fd9` (source
 repository private; these artifacts are the independently checkable claims).
